@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Preeti❤️Raghav story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: linear-gradient(135deg, #120914 0%, #291225 50%, #1a0818 100%);
+      color: #fcece8;
+      overflow-x: hidden;
+    }
+    .font-romantic { font-family: 'Dancing Script', cursive; }
+    .font-serif-vintage { font-family: 'Playfair Display', serif; }
+    .vinyl-record {
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6), inset 0 0 15px rgba(255,255,255,0.1);
+      background: repeating-radial-gradient(circle, #111 0px, #111 2px, #1c1c1c 4px, #111 5px, #222 6px, #0b0b0b 8px);
+    }
+    .vinyl-grooves {
+      background: radial-gradient(circle, transparent 35%, rgba(255,255,255,0.03) 36%, rgba(0,0,0,0.8) 50%, rgba(255,255,255,0.05) 60%, transparent 70%);
+    }
+    .spinning { animation: spin 3.5s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .tonearm { transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1); transform-origin: 22px 22px; }
+    .tonearm.playing { transform: rotate(26deg); }
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(0.5) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(-110px) scale(1.1) rotate(25deg); opacity: 0; }
+    }
+    .heart-particle { position: absolute; animation: floatHeart 3s ease-out forwards; pointer-events: none; }
+    .envelope-card { transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease; }
+    .envelope-card:hover { transform: translateY(-6px) scale(1.04); box-shadow: 0 10px 20px rgba(236, 72, 153, 0.25); }
+    .envelope-opened { background: linear-gradient(135deg, rgba(236, 72, 153, 0.15) 0%, rgba(219, 39, 119, 0.25) 100%) !important; border-color: #f472b6 !important; }
+    .bar { transition: height 0.15s ease; }
+    .bar-active { animation: bounceWave 1s ease-in-out infinite alternate; }
+    @keyframes bounceWave { 0% { height: 6px; } 100% { height: 28px; } }
+    #progressBarContainer:hover #scrubberThumb,
+    #progressBarContainer.dragging #scrubberThumb {
+      transform: translate(-50%, -50%) scale(1.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-6 px-4 pb-16">
+
+  <audio id="preetiAudio" preload="metadata" loop>
+    <source id="audioSource" src="preeti-song.mp3" type="audio/mp3">
+  </audio>
+
+  <header class="text-center max-w-lg w-full mb-6">
+    <div class="inline-block bg-pink-950/40 border border-pink-500/20 px-4 py-1.5 rounded-full text-pink-300 text-xs font-semibold uppercase tracking-wider mb-2 backdrop-blur-sm">
+      <i class="fa-solid fa-gift mr-1.5 text-pink-400"></i> Preeti ❤️ Raghav story
+    </div>
+    <h1 class="text-3xl md:text-4xl font-serif-vintage font-bold text-pink-100 leading-tight">For My Preeti</h1>
+    <p class="font-romantic text-2xl md:text-3xl text-pink-300 mt-1">27 Gifts, 27 Reasons • Our Song & Story</p>
+    <div class="h-[1px] w-32 bg-gradient-to-r from-transparent via-pink-400 to-transparent mx-auto mt-3"></div>
+  </header>
+
+  <main class="w-full max-w-lg space-y-6">
+    <!-- AUDIO PLAYER CARD -->
+    <div class="bg-stone-950/75 border border-pink-500/30 rounded-3xl p-5 shadow-2xl backdrop-blur-md relative overflow-hidden">
+      <!-- Subtle Sync Calibration Toggle (For you to calibrate once, then remove if desired) -->
+        <button id="toggleSyncBtn" disabled class="hidden">
+          ⚙️ Sync Mode
+        </button>
+
+      <div class="text-center mb-4">
+        <h3 class="font-serif-vintage text-lg text-pink-100 font-semibold tracking-wide">Our Special Song | Our Story</h3>
+        <p class="text-xs text-pink-300/80 mt-0.5">"27 Ways (The Story of Preeti)" • Dedicated to You</p>
+      </div>
+
+      <div class="flex justify-center items-center gap-5 my-5 relative">
+        <!-- Spinning Vinyl -->
+        <div class="relative bg-neutral-900/90 border-2 border-pink-900/50 rounded-full p-2.5 w-40 h-40 sm:w-44 sm:h-44 flex items-center justify-center shadow-inner shrink-0">
+          <div id="vinylRecord" class="vinyl-record w-full h-full rounded-full flex items-center justify-center relative overflow-hidden">
+            <div class="vinyl-grooves absolute inset-0 rounded-full"></div>
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-pink-800 via-rose-700 to-amber-600 flex flex-col items-center justify-center border-4 border-neutral-900 z-10 shadow-md text-center p-1 text-[7px] text-pink-100 font-semibold">
+              <span class="mt-2.5 uppercase tracking-widest text-[6px]">PREETI</span>
+              <span class="text-[5px] text-amber-200 opacity-80">27 GIFTS</span>
+              <div class="w-1.5 h-1.5 bg-neutral-900 rounded-full mt-0.5 border border-amber-300"></div>
+            </div>
+          </div>
+          <div class="absolute -top-3 -right-2 w-14 h-24 pointer-events-none z-20">
+            <svg id="tonearm" class="tonearm w-full h-full" viewBox="0 0 50 100">
+              <circle cx="22" cy="22" r="10" fill="#2d2d2d" stroke="#f472b6" stroke-width="1.5" />
+              <circle cx="22" cy="22" r="4" fill="#f472b6" />
+              <path d="M22 22 Q12 45 14 72 L18 80 L12 84 L10 80" fill="none" stroke="#d4d4d4" stroke-width="2.5" stroke-linecap="round" />
+              <rect x="10" y="78" width="8" height="12" rx="1.5" fill="#e11d48" />
+            </svg>
+          </div>
+          <div id="heartSpawnArea" class="absolute inset-0 pointer-events-none"></div>
+        </div>
+
+        <!-- Controls & Draggable Progress Bar -->
+        <div class="flex-1 flex flex-col justify-center min-w-0">
+          <div class="flex items-end justify-between h-8 px-1 mb-3 gap-[2px]">
+            <div class="bar w-1.5 bg-pink-500/30 rounded-t-sm h-1.5"></div>
+            <div class="bar w-1.5 bg-pink-500/40 rounded-t-sm h-2"></div>
+            <div class="bar w-1.5 bg-pink-400 rounded-t-sm h-3"></div>
+            <div class="bar w-1.5 bg-rose-400 rounded-t-sm h-4"></div>
+            <div class="bar w-1.5 bg-pink-500 rounded-t-sm h-5"></div>
+            <div class="bar w-1.5 bg-rose-500 rounded-t-sm h-3"></div>
+            <div class="bar w-1.5 bg-pink-400 rounded-t-sm h-4"></div>
+            <div class="bar w-1.5 bg-amber-400 rounded-t-sm h-2.5"></div>
+            <div class="bar w-1.5 bg-pink-500 rounded-t-sm h-1.5"></div>
+          </div>
+
+          <!-- Draggable Seek Bar -->
+          <div class="py-2 cursor-pointer select-none touch-none" id="progressBarContainer" title="Click or drag anywhere to seek">
+            <div class="w-full bg-neutral-800 rounded-full h-2 relative">
+              <div id="progressBar" class="bg-gradient-to-r from-pink-500 to-rose-400 h-full rounded-full w-0 relative">
+                <div id="scrubberThumb" class="w-4 h-4 rounded-full bg-pink-200 border-2 border-rose-500 shadow-md absolute right-0 top-1/2 translate-x-1/2 -translate-y-1/2 transition-transform"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex justify-between text-[10px] text-pink-300/80 font-medium mb-3">
+            <span id="currentTime">0:00</span>
+            <span id="durationTime">--:--</span>
+          </div>
+
+          <!-- Backward (-10s), Play/Pause, Forward (+10s) -->
+          <div class="flex items-center justify-center gap-3">
+            <button id="rewindBtn" title="Back 10 seconds" class="w-9 h-9 rounded-full bg-pink-950/70 hover:bg-pink-900/90 border border-pink-500/30 text-pink-200 flex items-center justify-center transition active:scale-95">
+              <i class="fa-solid fa-rotate-left text-xs"></i>
+            </button>
+
+            <button id="playBtn" title="Play / Pause" class="w-12 h-12 rounded-full bg-gradient-to-r from-pink-600 to-rose-500 hover:from-pink-500 hover:to-rose-400 text-white flex items-center justify-center shadow-lg transition active:scale-95">
+              <i id="playIcon" class="fa-solid fa-play text-lg ml-0.5"></i>
+            </button>
+
+            <button id="forwardBtn" title="Forward 10 seconds" class="w-9 h-9 rounded-full bg-pink-950/70 hover:bg-pink-900/90 border border-pink-500/30 text-pink-200 flex items-center justify-center transition active:scale-95">
+              <i class="fa-solid fa-rotate-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Synced Lyrics Box -->
+      <div class="bg-pink-950/40 border border-pink-500/20 rounded-2xl p-4 min-h-[112px] flex flex-col justify-center text-center transition-all">
+        <div class="flex items-center justify-center gap-1.5 text-[10px] uppercase tracking-wider text-pink-400/90 font-bold mb-1.5">
+          <span>🎵 Live Synced Lyrics</span>
+        </div>
+        <div id="lyricsContainer" class="text-sm md:text-base font-semibold text-pink-100 leading-relaxed px-2 min-h-[44px] flex items-center justify-center">
+          Tap Play to hear Preeti's special song... ❤️
+        </div>
+        <div id="nextLyricPreview" class="text-[11px] text-pink-300/60 italic mt-1 line-clamp-1">
+          🎸 Soft acoustic guitar intro (0:00 – 0:18)
+        </div>
+      </div>
+
+      <!-- 1-Tap Sync Recorder Panel (Hidden by default) -->
+      <div id="syncPanel" class="hidden mt-4 bg-stone-900/95 border border-amber-400/40 rounded-2xl p-4 text-left space-y-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold text-amber-300">🎯 1-Tap Exact Lyrics Sync Tool</span>
+          <button id="resetSyncBtn" class="text-[10px] text-rose-400 hover:underline">Reset</button>
+        </div>
+        <p class="text-[11px] text-pink-200/80 leading-snug">
+          Hit <b>Play</b> above, then tap the button below (or press <b>Spacebar</b>) right when the singer begins each next line:
+        </p>
+        <div class="bg-black/40 rounded-xl p-2.5 border border-pink-500/20">
+          <div class="text-[10px] text-amber-300/90 font-semibold">Next line to mark (<span id="syncStepCounter">1 / 18</span>):</div>
+          <div id="syncTargetLine" class="text-xs text-white font-medium mt-0.5">✨ Twenty-seven boxes, tied up with care...</div>
+        </div>
+        <button id="stampLineBtn" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-rose-500 text-stone-950 font-bold text-xs shadow-md active:scale-95 transition">
+          👇 Tap Right When Singer Starts This Line
+        </button>
+        <div id="exportSyncBox" class="hidden space-y-2 pt-1">
+          <p class="text-[10px] text-emerald-300">✅ All lines synced! Copy this code and replace <code>syncedLyrics</code> inside <code>index.html</code> so it stays locked forever:</p>
+          <textarea id="syncOutputCode" rows="4" readonly class="w-full bg-black/70 text-emerald-200 text-[10px] font-mono p-2 rounded-lg border border-emerald-500/30"></textarea>
+          <button id="copySyncCodeBtn" class="w-full py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">📋 Copy Exact Timings</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENVELOPES GRID -->
+    <div class="text-center pt-2">
+      <h2 class="font-serif-vintage text-xl font-bold text-pink-100">💌 27 Envelopes For Preeti 💌</h2>
+      <p class="text-xs text-pink-300/80 mt-1">Tap each envelope to reveal one of the 27 reasons I cherish you Preeti.</p>
+      <div class="mt-3 bg-neutral-900/60 border border-pink-500/20 rounded-full max-w-xs mx-auto p-1 flex items-center justify-between text-xs px-3">
+        <span class="text-[11px] text-pink-300">Opened: <span id="openedCount">0</span>/27</span>
+        <div class="w-32 bg-neutral-800 h-2 rounded-full overflow-hidden mx-2">
+          <div id="unveilProgress" class="bg-gradient-to-r from-pink-500 to-rose-400 h-full rounded-full" style="width: 0%"></div>
+        </div>
+        <span id="progressPercent" class="text-[10px] text-pink-400 font-bold">0%</span>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-3 sm:grid-cols-4 gap-3" id="envelopesGrid"></div>
+  </main>
+
+  <!-- LETTER MODAL -->
+  <div id="letterModal" class="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-amber-50 text-stone-900 rounded-3xl w-full max-w-md max-h-[85vh] flex flex-col overflow-hidden shadow-2xl border-4 border-amber-200">
+      <div class="bg-gradient-to-r from-rose-600 to-amber-500 h-3 w-full"></div>
+      <div class="p-4 border-b border-amber-200/60 bg-amber-100/50 flex justify-between items-center">
+        <div class="flex items-center gap-2">
+          <span id="modalIcon" class="text-2xl">💌</span>
+          <div>
+            <span id="modalNumberTag" class="text-xs font-bold uppercase text-rose-600">Gift & Reason #0</span>
+            <h4 id="modalTitle" class="font-serif-vintage text-base font-bold text-stone-800">Envelope Title</h4>
+          </div>
+        </div>
+        <button onclick="closeModal()" class="w-8 h-8 rounded-full bg-amber-200/60 flex items-center justify-center"><i class="fa-solid fa-times"></i></button>
+      </div>
+      <div class="p-6 overflow-y-auto font-serif-vintage text-center flex flex-col justify-center items-center">
+        <div class="w-14 h-14 rounded-full bg-rose-50 border-2 border-dashed border-rose-400 flex items-center justify-center text-2xl mb-3">❤️</div>
+        <p id="modalBody" class="text-base leading-relaxed text-stone-700 italic px-2"></p>
+        <div class="w-16 h-[1px] bg-rose-300 mx-auto my-3"></div>
+        <p class="font-romantic text-2xl text-rose-600">Yours always, and forever ❤️</p>
+      </div>
+      <div class="p-4 bg-amber-100/50 border-t border-amber-200/60 flex justify-between items-center">
+        <span class="text-[11px] text-stone-500">Envelope <span id="currentNum">1</span> of 27</span>
+        <button onclick="closeModal()" class="bg-rose-600 text-white text-xs font-bold px-4 py-2 rounded-xl">Keep Exploring 💌</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CELEBRATION MODAL -->
+  <div id="celebrationModal" class="fixed inset-0 bg-black/90 backdrop-blur-xl flex items-center justify-center p-4 z-50 hidden opacity-0 transition-opacity duration-300">
+    <div class="bg-gradient-to-b from-stone-900 to-pink-950 text-pink-100 rounded-3xl w-full max-w-md p-6 text-center shadow-2xl border border-pink-500/40">
+      <div class="text-5xl mb-4 animate-bounce">🎉🏆❤️</div>
+      <h3 class="font-serif-vintage text-2xl font-bold">All 27 Envelopes Opened!</h3>
+      <p class="font-romantic text-2xl text-amber-300 mt-2">Preeti, You are My Whole World</p>
+      <div class="my-6 p-4 bg-pink-950/60 border border-pink-500/30 rounded-2xl text-sm leading-relaxed text-pink-200">
+        <p>“You gave me 27 gifts for my birthday, but each one of these 27 envelopes is my promise to cherish you, laugh with you, keep glowing with your skincare, and love you forever.”</p>
+        <p class="font-bold text-pink-300 mt-2">NCR • Sagar • Bikaner • Lord Ganesha • Us Forever</p>
+      </div>
+      <button onclick="triggerConfetti()" class="w-full bg-gradient-to-r from-pink-600 to-rose-500 text-white font-bold py-3 rounded-xl shadow-lg">Shower More Confetti! 🎉</button>
+    </div>
+  </div>
+
+  <script>
+    const envelopeData = [
+      { num: 1, icon: "🏨", title: "Bikaner Memories", text: "The magic time we spent together in the Bikaner Restaurants. The cozy talks, the delicious food, and just being completely lost in our own little world." },
+      { num: 2, icon: "📖", title: "Your Bookish Soul", text: "I love how you get totally absorbed in books, and how you share those beautiful stories with me. hehehe stories.... you know naa..." },
+      { num: 3, icon: "🌊", title: "Sagar Days", text: "Remember the serene, unforgettable moments we shared in Sagar? Walking side by side, feeling like time stood still." },
+      { num: 4, icon: "🙏", title: "Lord Ganesha's Blessing", text: "Bowing our heads together at Lord Ganesha's temples, wishing for each other's happiness and a forever bond." },
+      { num: 5, icon: "🏙️", title: "NCR: Our Code Place", text: "NCR isn't just an area, it's our code place! our golden memories, our peaceful moments which holds the footprints of our love story." },
+      { num: 6, icon: "👶", title: "Our '5 Kids' ", text: "My favorite thing is teasing you by saying, 'I want 5 kids!' just to see that look of disbelief, laughter, and affection on your face. Though if you want, we can always increase the number—what do you say? 💖" },
+      { num: 7, icon: "💄", title: "Makeup Masterclass", text: "I love letting you do my makeup, blending things under my eyes while you laugh and make me look pretty!" },
+      { num: 8, icon: "🧴", title: "My Skincare Savior", text: "You always buy skincare products for me, making sure my skin is glowing and taking care of me like no one else. I've never properly thanked you for it—so thank you, my love! ❤️" },
+      { num: 9, icon: "🎁", title: "The 27 Birthday Gifts", text: "Every single one of your 27 gifts was chosen with pure love, showing how deeply you understand me." },
+      { num: 10, icon: "🥰", title: "How Safe I Feel", text: "With you, I can be 100% myself. No filters, no hiding, just your happy boy." },
+      { num: 11, icon: "☕", title: "Coffee & Conversations", text: "Whether in Bikaner, Sagar, or NCR, sharing Coffee and laughing with you is my favorite therapy." },
+      { num: 12, icon: "💖", title: "The Warmest Hugs", text: "The way you hold me when we say goodbye—as if you never want to let go." },
+      { num: 13, icon: "📚", title: "Reading Side by Side", text: "Even when we're silent, you reading your novel and me just admiring you, it's peaceful bliss." },
+      { num: 14, icon: "🕉️", title: "Shared Prayers", text: "Our Ganpati temple visits where you quietly pray for us. I pray for your health, smile, and peace every single day." },
+      { num: 15, icon: "👜", title: "Shopping Together", text: "You picking out skincare, books, and outfits for me, and me holding your bags happily." },
+      { num: 16, icon: "☎️", title: "Late Night Calls", text: "Hearing your tired, sweet voice whispering about your day before falling asleep." },
+      { num: 17, icon: "🍕", title: "Food Adventures", text: "Eating local delicacies in Bikaner and wandering NCR looking for our favorite bites." },
+      { num: 18, icon: "💞", title: "Your Endless Patience", text: "I know I can be stubborn, but you guide me with so much kindness and grace." },
+      { num: 19, icon: "🎶", title: "Listening to Songs", text: "Sharing earbuds, humming together, or listening to romantic melodies while remembering you." },
+      { num: 20, icon: "💭", title: "Our Future Dreams", text: "Dreaming about our cozy home, a massive bookshelf, and making each other laugh for decades." },
+      { num: 21, icon: "🌟", title: "You Light Up My Life", text: "My birthday was the happiest day ever because you filled it with 27 reasons to feel cherished." },
+      { num: 22, icon: "🛡️", title: "My Biggest Supporter", text: "Whenever I'm stressed or down, you're the first one to say 'I'm with you, we got this.'" },
+      { num: 23, icon: "🌸", title: "Your Innocent Smile", text: "That smile you give me when you look up from a book or when we joke around—it melts my heart." },
+      { num: 24, icon: "🚗", title: "Every Long Journey", text: "From Sagar and Bikaner to Karni Mata Temple, every journey with you becomes my favorite memory. I will always treasure every single moment we spend together." },
+      { num: 25, icon: "💝", title: "Unconditional Care", text: "The way you put my comfort before yours, making sure I eat well, rest well, and use my skincare!" },
+      { num: 26, icon: "👫", title: "Best Friends First", text: "You are my girlfriend, my partner, my teammate, and my absolute best friend." },
+      { num: 27, icon: "👑", title: "Preeti: My Ultimate Gift", text: "You gave me 27 birthday gifts, but the truth is: having you by my side is the greatest gift of my entire life." }
+    ];
+
+    // EXACT TIMESTAMP ARRAY (in seconds)
+    // Use the "⚙️ Sync Mode" button in the player once to record your exact line timings, then paste them here!
+   let syncedLyrics = [
+  { time: 0.0, text: "🎸 Soft acoustic guitar playing..." },
+  { time: 18.30, text: "✨ Twenty-seven boxes, tied up with care..." },
+  { time: 24.00, text: "Every little detail showing how much you’re there ❤️" },
+  { time: 30.30, text: "Curled up with a novel, lost inside a page... 📖" },
+  { time: 37.00, text: "Preeti, you’re my favorite chapter in every single stage!" },
+  { time: 42.90, text: "🧴 You keep my skin glowing with the bottles that you buy..." },
+  { time: 49.20, text: "💄 Laughing while you do my makeup, blending underneath my eyes!" },
+  { time: 55.00, text: "👶 Joking 'bout a future house with five little kids..." },
+  { time: 60.01, text: "Nobody could ever love me the way that you did. 💕" },
+  { time: 72.1, text: "✨ Oh Preeti, thank you for the twenty-seven ways! ✨" },
+  { time: 80.0, text: "🎉 You lit up my birthday and all of my days! 🎉" },
+  { time: 85.2, text: "🙏 From Ganpati’s temple where we bow our heads and pray..." },
+  { time: 91.6, text: "🏙️ To our secret little world in NCR where we stay!" },
+  { time: 97.0, text: "🏨 From the laughter in Bikaner to the quiet days in Sagar..." },
+  { time: 103.4, text: "Every mile with you just pulls me in much harder." },
+  { time: 110.1, text: "🎁 Yeah, twenty-seven gifts, but the truth is crystal clear..." },
+  { time: 116.4, text: "The greatest gift I’ll ever get is simply having you here! ❤️" },
+  { time: 155.0, text: "💞 Five future kids, a bookshelf high, and memories to come..." },
+  { time: 165.5, text: "👑 Preeti, you're my favorite story, my heart, my only one. ❤️" }
+];
+
+    const openedEnvelopes = new Set();
+    const audio = document.getElementById('preetiAudio');
+    const playBtn = document.getElementById('playBtn');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+    const playIcon = document.getElementById('playIcon');
+    const vinylRecord = document.getElementById('vinylRecord');
+    const tonearm = document.getElementById('tonearm');
+    const progressBar = document.getElementById('progressBar');
+    const progressBarContainer = document.getElementById('progressBarContainer');
+    const currentTimeEl = document.getElementById('currentTime');
+    const durationTimeEl = document.getElementById('durationTime');
+    const lyricsContainer = document.getElementById('lyricsContainer');
+    const nextLyricPreview = document.getElementById('nextLyricPreview');
+    const heartSpawnArea = document.getElementById('heartSpawnArea');
+
+    const grid = document.getElementById('envelopesGrid');
+    envelopeData.forEach((env) => {
+      const card = document.createElement('div');
+      card.id = `env-${env.num}`;
+      card.className = "envelope-card bg-stone-900/80 border border-pink-500/20 rounded-2xl p-3 flex flex-col items-center justify-center cursor-pointer text-center relative overflow-hidden select-none";
+      card.setAttribute('onclick', `openEnvelope(${env.num})`);
+      card.innerHTML = `
+        <div class="absolute top-1 right-2 text-[9px] text-pink-400 font-bold opacity-80">#${env.num}</div>
+        <div class="text-2xl mb-1.5" id="env-icon-${env.num}">💌</div>
+        <div class="text-[10px] font-bold text-pink-100 line-clamp-1 leading-tight">${env.title}</div>
+        <div class="text-[9px] text-pink-400/80 mt-0.5" id="env-status-${env.num}">Unopened</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Exact Timestamp Lookup (Accurate from anywhere in the song, even after scrubbing!)
+    function syncLyrics() {
+      const cur = audio.currentTime || 0;
+      const dur = (audio.duration && !isNaN(audio.duration) && isFinite(audio.duration)) ? audio.duration : 140;
+
+      const pct = Math.min(100, Math.max(0, (cur / dur) * 100));
+      progressBar.style.width = `${pct}%`;
+      currentTimeEl.textContent = formatTime(cur);
+      if (audio.duration && !isNaN(audio.duration)) {
+        durationTimeEl.textContent = formatTime(dur);
+      }
+
+      // Find the exact active lyric line for current timestamp
+      let activeIndex = 0;
+      for (let i = 0; i < syncedLyrics.length; i++) {
+        if (cur >= syncedLyrics[i].time) {
+          activeIndex = i;
+        } else {
+          break;
+        }
+      }
+
+      lyricsContainer.innerHTML = syncedLyrics[activeIndex].text;
+
+      if (activeIndex + 1 < syncedLyrics.length) {
+        const nextItem = syncedLyrics[activeIndex + 1];
+        if (activeIndex === 0) {
+          const secsLeft = Math.max(1, Math.ceil(nextItem.time - cur));
+          nextLyricPreview.innerHTML = `Vocals start in ${secsLeft}s • "${nextItem.text}"`;
+        } else {
+          nextLyricPreview.innerHTML = `Up next: ${nextItem.text}`;
+        }
+      } else {
+        nextLyricPreview.innerHTML = `✨ Happy Birthday & Thank You, Preeti ✨`;
+      }
+    }
+
+    audio.addEventListener('loadedmetadata', syncLyrics);
+    audio.addEventListener('timeupdate', syncLyrics);
+    audio.addEventListener('seeked', syncLyrics);
+
+    // Play / Pause Toggle
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => {
+          playIcon.className = "fa-solid fa-pause text-lg";
+          vinylRecord.classList.add('spinning');
+          tonearm.classList.add('playing');
+          startWaveform();
+          startHearts();
+          syncLyrics();
+        }).catch(() => {
+          alert("Please make sure 'preeti-song.mp3' is in the same folder as index.html!");
+        });
+      } else {
+        audio.pause();
+        playIcon.className = "fa-solid fa-play text-lg ml-0.5";
+        vinylRecord.classList.remove('spinning');
+        tonearm.classList.remove('playing');
+        stopWaveform();
+        stopHearts();
+      }
+    });
+
+    // Backward (-10s) and Forward (+10s) Buttons
+    rewindBtn.addEventListener('click', () => {
+      audio.currentTime = Math.max(0, audio.currentTime - 10);
+      syncLyrics();
+    });
+
+    forwardBtn.addEventListener('click', () => {
+      const dur = (audio.duration && !isNaN(audio.duration)) ? audio.duration : 140;
+      audio.currentTime = Math.min(dur - 0.5, audio.currentTime + 10);
+      syncLyrics();
+    });
+
+    // Click & Drag Scrubber Support (Mouse & Touch)
+    let isDragging = false;
+    function seekFromEvent(e) {
+      const rect = progressBarContainer.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
+      const dur = (audio.duration && !isNaN(audio.duration)) ? audio.duration : 140;
+      audio.currentTime = ratio * dur;
+      syncLyrics();
+    }
+
+    progressBarContainer.addEventListener('mousedown', (e) => { isDragging = true; progressBarContainer.classList.add('dragging'); seekFromEvent(e); });
+    window.addEventListener('mousemove', (e) => { if (isDragging) seekFromEvent(e); });
+    window.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; progressBarContainer.classList.remove('dragging'); } });
+    progressBarContainer.addEventListener('touchstart', (e) => { isDragging = true; progressBarContainer.classList.add('dragging'); seekFromEvent(e); }, { passive: true });
+    window.addEventListener('touchmove', (e) => { if (isDragging) seekFromEvent(e); }, { passive: true });
+    window.addEventListener('touchend', () => { if (isDragging) { isDragging = false; progressBarContainer.classList.remove('dragging'); } });
+
+    // --- 1-TAP SYNC RECORDER LOGIC ---
+    const toggleSyncBtn = document.getElementById('toggleSyncBtn');
+    const syncPanel = document.getElementById('syncPanel');
+    const stampLineBtn = document.getElementById('stampLineBtn');
+    const resetSyncBtn = document.getElementById('resetSyncBtn');
+    const syncStepCounter = document.getElementById('syncStepCounter');
+    const syncTargetLine = document.getElementById('syncTargetLine');
+    const exportSyncBox = document.getElementById('exportSyncBox');
+    const syncOutputCode = document.getElementById('syncOutputCode');
+    const copySyncCodeBtn = document.getElementById('copySyncCodeBtn');
+
+    let syncIndex = 1; // Index 0 is 0.0s guitar intro; start stamping at line 1
+
+    function updateSyncUI() {
+      const totalVocalLines = syncedLyrics.length - 1;
+      if (syncIndex < syncedLyrics.length) {
+        syncStepCounter.textContent = `${syncIndex} / ${totalVocalLines}`;
+        syncTargetLine.textContent = syncedLyrics[syncIndex].text;
+        stampLineBtn.disabled = false;
+        stampLineBtn.classList.remove('opacity-50');
+      } else {
+        syncStepCounter.textContent = `Done!`;
+        syncTargetLine.textContent = "✅ Every single line is now synced to your song!";
+        stampLineBtn.disabled = true;
+        stampLineBtn.classList.add('opacity-50');
+        exportSyncBox.classList.remove('hidden');
+        const formatted = "let syncedLyrics = [\n" + syncedLyrics.map(item =>
+          `  { time: ${item.time.toFixed(1)}, text: ${JSON.stringify(item.text)} }`
+        ).join(",\n") + "\n];";
+        syncOutputCode.value = formatted;
+      }
+    }
+
+    function recordNextTimestamp() {
+      if (syncIndex >= syncedLyrics.length) return;
+      syncedLyrics[syncIndex].time = Number(audio.currentTime.toFixed(1));
+      syncIndex++;
+      syncLyrics();
+      updateSyncUI();
+    }
+
+    toggleSyncBtn.addEventListener('click', () => {
+      syncPanel.classList.toggle('hidden');
+      updateSyncUI();
+    });
+
+    stampLineBtn.addEventListener('click', recordNextTimestamp);
+
+    resetSyncBtn.addEventListener('click', () => {
+      syncIndex = 1;
+      exportSyncBox.classList.add('hidden');
+      audio.currentTime = 0;
+      syncLyrics();
+      updateSyncUI();
+    });
+
+    copySyncCodeBtn.addEventListener('click', () => {
+      syncOutputCode.select();
+      navigator.clipboard.writeText(syncOutputCode.value);
+      copySyncCodeBtn.textContent = "✅ Copied! Paste into index.html";
+      setTimeout(() => { copySyncCodeBtn.textContent = "📋 Copy Exact Timings"; }, 2500);
+    });
+
+    // Spacebar shortcut while Sync Panel is open
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && !syncPanel.classList.contains('hidden') && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        recordNextTimestamp();
+      }
+    });
+
+    function formatTime(secs) {
+      if (!secs || isNaN(secs)) return "0:00";
+      const m = Math.floor(secs / 60);
+      const s = Math.floor(secs % 60).toString().padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    let heartInterval;
+    function startHearts() {
+      clearInterval(heartInterval);
+      heartInterval = setInterval(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-particle text-rose-500 text-lg';
+        h.innerHTML = '❤️';
+        h.style.left = `${20 + Math.random() * 60}px`;
+        h.style.bottom = '20px';
+        heartSpawnArea.appendChild(h);
+        setTimeout(() => h.remove(), 3000);
+      }, 600);
+    }
+    function stopHearts() { clearInterval(heartInterval); }
+    function startWaveform() { document.querySelectorAll('.bar').forEach(b => b.classList.add('bar-active')); }
+    function stopWaveform() { document.querySelectorAll('.bar').forEach(b => b.classList.remove('bar-active')); }
+
+    function openEnvelope(num) {
+      const env = envelopeData.find(e => e.num === num);
+      openedEnvelopes.add(num);
+      const card = document.getElementById(`env-${num}`);
+      card.classList.add('envelope-opened');
+      document.getElementById(`env-status-${num}`).innerHTML = "❤️ Opened";
+      document.getElementById(`env-icon-${num}`).innerHTML = env.icon;
+
+      const count = openedEnvelopes.size;
+      document.getElementById('openedCount').textContent = count;
+      const pct = Math.round((count / 27) * 100);
+      document.getElementById('unveilProgress').style.width = `${pct}%`;
+      document.getElementById('progressPercent').textContent = `${pct}%`;
+
+      document.getElementById('modalIcon').textContent = env.icon;
+      document.getElementById('modalNumberTag').textContent = `Gift & Reason #${num}`;
+      document.getElementById('modalTitle').textContent = env.title;
+      document.getElementById('modalBody').textContent = env.text;
+      document.getElementById('currentNum').textContent = num;
+
+      const modal = document.getElementById('letterModal');
+      modal.classList.remove('hidden');
+      setTimeout(() => modal.classList.add('opacity-100'), 10);
+
+      confetti({ particleCount: 20, spread: 35, origin: { y: 0.6 } });
+
+      if (openedEnvelopes.size === 27) {
+        setTimeout(() => {
+          document.getElementById('celebrationModal').classList.remove('hidden');
+          setTimeout(() => document.getElementById('celebrationModal').classList.add('opacity-100'), 10);
+          triggerConfetti();
+        }, 1200);
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('letterModal');
+      modal.classList.remove('opacity-100');
+      setTimeout(() => modal.classList.add('hidden'), 300);
+    }
+
+    function triggerConfetti() {
+      confetti({ particleCount: 150, spread: 80, origin: { y: 0.6 } });
+    }
+  </script>
+</body>
+</html>
